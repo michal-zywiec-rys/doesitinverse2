@@ -1,0 +1,46 @@
+#Weighing the lens
+#task9
+#Einstein radius
+M=1*SolMass #mass of the lens
+k=8.144* (mas/SolMass)
+kpc=3300 #3300 light years
+Dl=np.linspace(0.5, 7.5, 831)
+Ds=8
+AU=15e-9
+G=6.7e-11
+ckpc=3.1e-4
+
+
+rng=np.random.default_rng(42)
+µrel=np.abs(rng.normal(loc=5, scale=1.5, size=x.size)) #mas/yr
+
+pirel=((AU)/Dl) - ((AU)/Ds)
+ThetaE=np.sqrt(k*M*pirel)
+
+tE=ThetaE/µrel                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+#Sanity check
+#print(µrel)
+#print(pirel)
+#print(ThetaE)
+
+KP=(4*G/ckpc**2)*(Dl-Ds)
+
+M=((µrel*tE)**2)/(KP)
+Mu=np.abs(M)
+#print(((µrel*tE)**2)/(k*pirel))
+print(M) #k is th eissue, being E-30
+print(np.max(M))
+
+fig, ax=plt.subplots()
+ax.plot(tE, Mu)
+
+ax.set_xscale('log')
+ax.set_yscale('log')
+
+#ax.set_xlim(0.5, 7.5)
+#
+# ax.grid(True, which='both', alpha=0.3)
+
+plt.xlabel("tE")
+plt.ylabel("M")
+plt.show()
